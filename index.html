@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en" class=""><head><script>window.livecodes = window.livecodes || {};</script><title>I have smth to say</title><meta name="title" content="I have smth to say"><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="stylesheet" href="./style.css"><script src="https://cdn.jsdelivr.net/npm/es-module-shims@1.10.0/dist/es-module-shims.js" async=""></script><script type="importmap">{
+  "imports": {}
+}</script></head><body>
+
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love Vibes Interface</title>
+<!-- Google Fonts for a soft, elegant look -->
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&amp;family=Pacifico&amp;display=swap" rel="stylesheet">
+<style>
+  body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    background-color: #ffe6f0; /* Light pink, love vibe */
+  }
+
+  #container {
+    max-width: 700px;
+    width: 90%;
+    padding: 30px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    border-radius: 12px;
+    background-color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  #content-area {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* Style for the text with quotation marks */
+  #text {
+    font-family: 'Great Vibes', cursive;
+    font-size: 36px;
+    margin-bottom: 20px;
+    position: relative;
+    padding: 10px 20px;
+    border: none; /* Remove background color */
+    color: #d6336c; /* Soft love color */
+    text-align: center;
+  }
+
+  #text::before,
+  #text::after {
+    font-family: 'Pacifico', cursive;
+    font-size: 40px;
+    color: #d6336c;
+    position: absolute;
+  }
+
+  #text::before {
+    content: "“";
+    top: -10px;
+    left: -20px;
+  }
+
+  #text::after {
+    content: "”";
+    bottom: -10px;
+    right: -20px;
+  }
+
+  /* Style for the button */
+  #next-button {
+    padding: 12px 24px;
+    font-size: 24px;
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    background-color: #ff69b4; /* Soft pink button */
+    color: white;
+    transition: background-color 0.3s, transform 0.2s;
+  }
+
+  #next-button:hover {
+    background-color: #ff85c1;
+    transform: scale(1.05);
+  }
+
+  /* Style for the video */
+  video {
+    width: 100%;
+    max-width: 700px;
+    border-radius: 8px;
+    margin-top: 20px;
+  }
+
+  /* Style for confetti of hearts overlay */
+  #confetti-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 9999;
+  }
+
+  .confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background-image: url('https://i.imgur.com/7q3QXbE.png'); /* Heart shape image */
+    background-size: cover;
+    opacity: 0.8;
+    animation: fallConfetti 4s linear forwards; /* Slower fall speed */
+  }
+
+  @keyframes fallConfetti {
+    0% {
+      transform: translateY(0) rotate(0deg);
+      opacity: 0.8;
+    }
+    100% {
+      transform: translateY(100vh) rotate(360deg);
+      opacity: 0;
+    }
+  }
+
+  /* Style for the final message */
+  #final-message {
+    font-family: 'Great Vibes', cursive;
+    font-size: 36px;
+    color: #d6336c;
+    margin-top: 20px;
+    text-align: center;
+  }
+</style>
+
+
+
+<div id="container">
+  <div id="content-area">
+    <div id="text">Hey, you!</div>
+    <button id="next-button" aria-label="Next">→</button>
+  </div>
+</div>
+
+<!-- Confetti of hearts overlay -->
+<div id="confetti-container"></div>
+
+<script>
+  const texts = [
+    "Hey, you!",
+    "Yes, you!",
+    "I have something to say.",
+    "Sounds cliche, but...<br><small style='font-size:14px; color:#555;'>(Finish the video)</small>"
+  ];
+
+  const videoUrl = "https://www.dropbox.com/scl/fi/cm2psdjyj2f2geioa65oz/love-countdown-code-Made-with-Clipchamp.mp4?rlkey=yhzes5pgc8o1yc42w5buriob0&st=b10xmxos&dl=1";
+
+  let index = 0;
+
+  const textDiv = document.getElementById('text');
+  const button = document.getElementById('next-button');
+  const contentArea = document.getElementById('content-area');
+  const confettiContainer = document.getElementById('confetti-container');
+
+  // Generate small confetti hearts in random positions
+  function generateConfetti(count) {
+    for (let i = 0; i < count; i++) {
+      const confetti = document.createElement('div');
+      confetti.className = 'confetti';
+      // Random position
+      confetti.style.left = Math.random() * 100 + 'vw';
+      confetti.style.top = '-10px';
+      // Random size between 4px and 8px
+      const size = 4 + Math.random() * 4;
+      confetti.style.width = size + 'px';
+      confetti.style.height = size + 'px';
+      // Random rotation
+      confetti.style.transform = 'rotate(' + Math.random() * 360 + 'deg)';
+      // Random pink/red shades
+      confetti.style.backgroundImage = `linear-gradient(45deg, ${getRandomPinkOrRedColor()}, ${getRandomPinkOrRedColor()})`;
+      confettiContainer.appendChild(confetti);
+      // Remove after animation
+      setTimeout(() => {
+        confetti.remove();
+      }, 4000); // match the animation duration
+    }
+  }
+
+  function getRandomPinkOrRedColor() {
+    const colors = ['#ff69b4', '#ff1493', '#ff6eb4', '#ff1493', '#ff4500', '#ff0000'];
+    return colors[Math.floor(Math.random() * colors.length)];
+  }
+
+  function showVideo() {
+    // Remove the button
+    button.remove();
+    // Clear content
+    contentArea.innerHTML = '';
+    // Create and append video
+    const video = document.createElement('video');
+    video.src = videoUrl;
+    video.controls = true;
+    video.autoplay = true;
+    // When video ends, trigger confetti and message
+    video.addEventListener('ended', showLoveMessage);
+    contentArea.appendChild(video);
+  }
+
+  function showLoveMessage() {
+    // Clear current content
+    contentArea.innerHTML = '';
+
+    // Show the love message
+    const finalMsg = document.createElement('div');
+    finalMsg.id = 'final-message';
+    finalMsg.textContent = "So? Be my lover?";
+    contentArea.appendChild(finalMsg);
+
+    // Generate confetti of hearts
+    const confettiInterval = setInterval(() => {
+      generateConfetti(10);
+    }, 300);
+  }
+
+  // Handle button clicks
+  document.getElementById('next-button').addEventListener('click', () => {
+    if (index < texts.length -1) {
+      index++;
+      textDiv.innerHTML = texts[index];
+    } else {
+      showVideo();
+    }
+  });
+</script>
+
+
+<script src="./script.js"></script></body></html>
